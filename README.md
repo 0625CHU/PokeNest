@@ -1,4 +1,4 @@
-# little-step
+# PokeNest
 一个宝可梦主题的浏览器起始页。下载后把 `index.html` 和 `ball.svg` 放在同一目录，用浏览器打开 `index.html` 即可。
 
 ## 更新记录
