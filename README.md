@@ -1,6 +1,6 @@
 # PokeNest
 
-[打开网页版](https://0625chu.github.io/little-step/) · [查看晚霞](preview-sunset.png) · [查看手机夜景](preview-night-mobile.png)
+[打开网页版](https://0625chu.github.io/PokeNest/) · [查看晚霞](preview-sunset.png) · [查看手机夜景](preview-night-mobile.png)
 
 一个随北京时间变换天色的宝可梦起始页。每天打开，遇见一只新的宝可梦。
 
