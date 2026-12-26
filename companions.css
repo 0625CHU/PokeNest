@@ -1,0 +1,160 @@
+main:has(#dex:not([hidden])) :is(.clock,#date,#searchForm,#pet) {display:none}
+#dex {margin:14px auto 0;background:#102d50dd}
+.dexLine,#moves,#starters,.actions {display:flex;align-items:center;justify-content:space-between;gap:8px}
+.dexLine {font-size:13px;color:#c7e7ff}
+.dexLine strong {font-size:17px;color:white}
+.dexLine button,.actions button,.filters select,#findMon {font:inherit;color:white;border:none;background:#ffffff17;border-radius:14px;padding:8px 12px}
+#collected {display:block;height:6px;width:100%;appearance:none;border:none;border-radius:6px;overflow:hidden;background:#ffffff25;margin:12px 0 18px}
+#collected::-webkit-progress-bar {background:transparent}
+#collected::-webkit-progress-value {background:#81efcc}
+#collected::-moz-progress-bar {background:#81efcc}
+#profile {min-height:116px}
+#profile .portrait {flex:none}
+.sprite {display:grid;align-items:center}
+.sprite::before {
+  content:"";display:block;width:100%;aspect-ratio:4/3;image-rendering:pixelated;
+  background:url("dex-icons.png") no-repeat;
+  background-size:1200% auto;
+  background-position:calc(var(--col)*100% / 11) calc(var(--row)*100% / 136);
+}
+#daily img {transform:none}
+#moves {margin:14px 0 20px}
+#moves button {background:#82c7f122;flex:1;border-radius:14px;padding:10px 3px;font-size:14px}
+#moves small,#hint {display:block;margin-top:5px;color:#c7e7ff;font-size:12px}
+.filters {border-top:1px solid #ffffff22;padding-top:16px}
+.filters option {color:#143456}
+.filters label {white-space:nowrap;display:flex;align-items:center}
+#findMon {width:0}
+#findMon:focus {outline:2px solid #abeaff}
+#findMon::placeholder {color:#c7e7ff}
+#roster button:disabled,.dexLine button:disabled,.actions button:disabled {opacity:.52;cursor:default;box-shadow:none;background:#ffffff0d}
+#roster :disabled span {display:grid;place-items:center;height:44px;font:600 22px system-ui;color:#a8ccec}
+#roster button {overflow-wrap:anywhere}
+#roster [aria-pressed=true] {background:#66eac13b;box-shadow:inset 0 0 0 1px #94fbd4}
+.pages {margin:14px auto 10px;max-width:260px}
+#petFace {position:fixed;right:3vw;bottom:4vh;display:grid;justify-items:center}
+#petFace .portrait {width:104px;height:104px;filter:drop-shadow(0 6px 6px #071d383d)}
+#petFace span {font-size:13px;background:#0f2a4dda;border:1px solid #ffffff50;border-radius:24px;padding:6px 12px}
+#petClose {font-size:20px;line-height:1}
+#starters {margin-top:16px}
+#starters button,.actions button {flex:1;border-radius:14px;padding:8px 2px;font-size:14px}
+#starters .portrait {margin:auto;width:58px;height:58px}
+#starters [aria-pressed=true] {background:#a1eff12b;box-shadow:inset 0 0 0 1px #96f2e3}
+#speech {background:#f0faff;color:#20405c;padding:14px;border-radius:16px;line-height:1.6;min-height:76px;display:grid;place-items:center}
+#petInfo {color:#c7e7ff;font-size:14px}
+#bond {color:#ffc4cb;font-size:14px}
+:is(.actions,.dexLine,#starters) button:enabled:hover,#petFace:hover span {background:#346188}
+@media(max-width:1020px){
+ #petFace {position:static;margin:16px auto 0;display:flex;align-items:center}
+ #petFace .portrait {width:60px;height:60px}
+}
+@media(max-width:520px){
+ #moves {gap:4px;align-items:stretch}
+ #moves button {font-size:13px}
+ #moves small {font-size:11px}
+ .dexLine {font-size:12px;gap:4px}
+ .dexLine strong {font-size:15px}
+ .filters select,#findMon,.dexLine button {padding:8px}
+ #profile small {letter-spacing:0}
+ #profile h2 {font-size:18px}
+ #profile .portrait {width:66px;height:66px}
+ #hint {font-size:11px}
+}
+#moves span {white-space:nowrap}
+
+
+#moves {margin-bottom:8px}
+#moves button {align-self:stretch}
+#moves button:hover {background:#ffffff28}
+#moves button[aria-pressed=true] {background:#4faaa644;box-shadow:inset 0 0 0 1px #9be7dd}
+#moveInfo {text-align:left;border-radius:14px;background:#0c1b393d;padding:10px 14px;margin-bottom:14px}
+#moveInfo small {display:block;font-size:12px;color:#a8eadf}
+#moveInfo p {font-size:14px;line-height:1.6;margin:5px 0 0}
+#pet {position:fixed;right:3vw;bottom:4vh}
+#petFace {position:relative;right:auto;bottom:auto}
+#helloPet {position:absolute;bottom:100%;right:0;pointer-events:none;opacity:0;transform:translateY(6px);transition:opacity .22s, transform .22s;white-space:nowrap;padding:9px 14px;border-radius:16px 16px 2px 16px;background:#eefaff;color:#1a4260;font-size:13px}
+#helloPet.visible {opacity:1;transform:none}
+#petFace::after,#petFace::before {content:"✦";position:absolute;color:#fff7af;right:0;top:16%;text-shadow:0 0 9px #ffe581;pointer-events:none}
+#petFace::after {left:0;right:auto;top:45%;font-size:12px}
+@media(prefers-reduced-motion:no-preference){
+ #petFace::before,#petFace::after {animation:twinklePet 3.8s ease-in-out infinite}
+ #petFace::after {animation-delay:-1.7s}
+}
+@keyframes twinklePet {0%,100%{opacity:0;transform:translateY(4px) scale(.5)}50%{opacity:1;transform:translateY(-7px) scale(1.1)}}
+#starters button {position:relative}
+#starters i {position:absolute;top:35%;left:calc(50% - 9px);font:19px system-ui;pointer-events:none;z-index:1}
+#answers {display:flex;gap:8px}
+#answers button {flex:1;background:#205865;border:1px solid #87ded6;border-radius:16px;margin-top:10px;padding:8px;font-size:13px}
+#answers button:hover {background:#307986}
+@media(max-width:1020px){
+ #pet {position:relative;right:auto;bottom:auto;width:fit-content;margin:auto}
+ #petFace::before {right:65%}
+}
+@media(max-width:520px){
+ #moveInfo p {font-size:13px}
+ #moveInfo small {font-size:11px}
+ #petBox {padding:16px}
+}
+.petFiles {display:flex;justify-content:center;gap:16px;margin-top:14px;color:#b4d6ea;font-size:12px}
+.petFiles button:hover {color:white;text-decoration:underline}
+#pet img.portrait {object-fit:contain}
+#pet {position:fixed;z-index:3;right:auto;bottom:auto;left:80%;top:70%;width:max-content;margin:0}
+#petFace {margin:0;touch-action:none;cursor:grab;user-select:none;-webkit-touch-callout:none}
+#petFace .portrait {pointer-events:none}
+#pet.edgeLeft #helloPet {right:auto;left:0}
+#pet.edgeTop #helloPet {bottom:auto;top:100%}
+#pet.dragging #petFace {cursor:grabbing}
+#pet.dragging #helloPet {visibility:hidden}
+#starters button {min-width:0;font-size:13px}
+#starters .portrait {max-width:100%}
+.petFiles {gap:10px;flex-wrap:wrap}
+.matchups,#defense {font-size:13px;line-height:1.85;text-align:left}
+.matchups {margin-top:7px;border-top:1px solid #ffffff20;padding-top:6px}
+:is(.matchups,#weakness) b {display:inline-block;min-width:68px;color:#ffdf9c}
+#defense {margin-bottom:12px;background:#102c50b3;border-radius:12px;padding:8px 12px}
+#defense summary {cursor:pointer;color:#cdeaff}
+#weakness {margin:6px 0}
+#weakness small {color:#bbd8f2}
+main:has(#album:not([hidden])) :is(.clock,#date,#searchForm,#pet) {display:none}
+#album {padding:22px;background:#102d50eb;backdrop-filter:blur(20px);border-radius:24px;border:1px solid #ffffff42}
+#album small,#totalCards,#albumStatus {color:#cce6ff;font-size:13px}
+#album>small {display:block;line-height:1.6;margin-top:14px}
+#albumStatus:empty {display:none}
+#albumStatus:not(:empty) {padding:32px 5px;border:1px dashed #b7d9ff66;border-radius:16px}
+#album .dexLine:first-child button,#saveCard {background:#9ce7d5;color:#123b48;font-weight:600}
+#cardSearch {padding:10px;width:0;background:#ffffff14;border-radius:12px;font-size:14px}
+#cardSearch::placeholder {color:#cce6ff}
+#cardSearch:focus {outline:2px solid #94ffeb}
+#sleeves {display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}
+#sleeves button {min-width:0;display:grid;align-content:start;gap:4px}
+#sleeves b,#sleeves small {white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sleeves img {width:100%;aspect-ratio:63/88;object-fit:contain;border-radius:10px;background:#0c2341}
+#sleeves button:hover img {outline:2px solid #acebdf}
+#cardBox {width:min(560px,94vw)}
+#cardForm {display:grid;grid-template-columns:1fr 1fr;border-radius:0;background:none;padding:0;gap:16px;margin-top:16px;box-shadow:none}
+#cardForm label {display:block;text-align:left;font-size:13px}
+#cardForm .cardPhoto {display:grid;place-content:center;text-align:center;border:1px dashed #94dcee;border-radius:14px;padding:10px;cursor:pointer;position:relative;min-height:120px}
+#photoInput {position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}
+.cardPhoto:focus-within {outline:2px solid white}
+#previewCard {max-width:100%;max-height:310px;margin:0 auto 8px;border-radius:9px}
+.cardDetails {display:grid;gap:10px;min-width:0}
+.cardDetails input:not([type=checkbox]) {display:block;padding:9px;width:100%;border-radius:10px;margin-top:4px;background:#ffffff18}
+.cardDetails input::placeholder{color:#b6cce4}
+#cardError {color:#ffbabb}
+#deleteCard {color:#ffc6bb}
+@media(max-width:800px){
+ .rail button {flex-direction:column;justify-content:center;gap:2px;padding:0 6px;font-size:11px;height:46px}
+ .rail svg {display:block}
+ #petFace {display:grid}
+ #petFace span {font-size:11px;padding:4px 8px}
+ #album {padding:14px}
+ #sleeves {grid-template-columns:repeat(3,1fr);gap:9px}
+}
+@media(max-width:520px){
+ #sleeves {grid-template-columns:repeat(2,1fr)}
+ #cardForm {grid-template-columns:1fr}
+ #previewCard {max-height:180px}
+ #album .dexLine {font-size:12px}
+}
+@media(max-width:350px){.rail button {padding:0 3px;font-size:10px}}
+#cardForm {border:0;width:100%;backdrop-filter:none} #cardForm .cardPhoto {min-width:0} #previewCard {width:100%;object-fit:contain}
